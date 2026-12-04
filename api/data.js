@@ -4,11 +4,8 @@ const DATA_KEY = 'esut_department_data';
 const COLLECTIONS = ['news', 'events', 'courses', 'staff', 'gallery'];
 
 const defaultData = {
-  news: [
-    { id: 'news-default-1', title: 'Orientation Programme for New Students', date: '2026-10-15', category: 'Announcement', summary: 'Welcome ceremony scheduled for all newly admitted students.' },
-    { id: 'news-default-2', title: 'Departmental Seminar Series', date: '2026-10-22', category: 'Seminar', summary: 'Recent advances in cognitive and behavioural psychology.' }
-  ],
-  events: [{ id: 'event-default-1', title: 'Faculty Research Workshop', date: '2026-11-10', expiryDate: '2026-11-10', venue: 'Faculty Hall', description: 'A workshop on academic writing and research practice.' }],
+  news: [],
+  events: [],
   courses: [{ id: 'course-default-1', level: '100 Level', code: 'PSY 101', title: 'Introduction to Psychology', description: 'Foundation course on human behaviour and mental processes.' }],
   staff: [
     { id:'staff-hod-1', name:'Dr. Prof. Agu Solomon Amaechi', role:'Head of Department', category:'Academic', email:'hod.psychology@esut.edu.ng', photo:'staff/HOD- DR.PROF AGU SOLOMON AMAECHI.jpg' },
@@ -38,6 +35,12 @@ const defaultData = {
 function normalize(data) {
   const result = data && typeof data === 'object' ? JSON.parse(JSON.stringify(data)) : {};
   for (const key of COLLECTIONS) if (!Array.isArray(result[key])) result[key] = [];
+  // Strip legacy demo seed items so old sample announcements never appear.
+  const legacyPrefixes = { news: 'news-default', events: 'event-default' };
+  for (const key of Object.keys(legacyPrefixes)) {
+    const prefix = legacyPrefixes[key];
+    result[key] = result[key].filter(item => String((item && item.id) || '').indexOf(prefix) !== 0);
+  }
   if (result.staff.length === 0) result.staff = defaultData.staff;
   return result;
 }
