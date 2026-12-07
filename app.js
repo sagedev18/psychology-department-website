@@ -172,19 +172,9 @@
   }
 
   function initTheme() {
+    const toggle = document.getElementById('themeToggle');
+    if (!toggle) return;
     const html = document.documentElement;
-    let toggle = document.getElementById('themeToggle');
-    if (!toggle) {
-      toggle = document.createElement('button');
-      toggle.id = 'themeToggle';
-      toggle.className = 'theme-toggle';
-      toggle.type = 'button';
-      toggle.setAttribute('aria-label', 'Switch to dark mode');
-      toggle.setAttribute('aria-pressed', 'false');
-      toggle.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>';
-      const header = document.querySelector('.top-bar-content, .header');
-      if (header) header.appendChild(toggle);
-    }
     const saved = localStorage.getItem('esutTheme');
     if (saved === 'dark') html.classList.add('dark-theme');
     toggle.addEventListener('click', () => {
