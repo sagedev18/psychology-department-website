@@ -127,8 +127,75 @@
   window.showNewsManager = showNewsManager;
   window.handleAdminLogin = handleAdminLogin;
   window.addNews = addNews;
+
+  function initCounters() {
+    const counters = document.querySelectorAll('.counter');
+    if (!counters.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          if (el.dataset.animated === 'true') return;
+          el.dataset.animated = 'true';
+          animateCounter(el);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0 });
+    counters.forEach(c => {
+      const rect = c.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        c.dataset.animated = 'true';
+        animateCounter(c);
+      } else {
+        observer.observe(c);
+      }
+    });
+  }
+
+  function animateCounter(el) {
+    const targetText = el.getAttribute('data-count') || el.textContent;
+    const match = targetText.match(/(\d+)/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = targetText.replace(match[1], '') || '';
+    const duration = 1500;
+    const startTime = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const current = Math.floor(progress * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+
+  function initTheme() {
+    const html = document.documentElement;
+    let toggle = document.getElementById('themeToggle');
+    if (!toggle) {
+      toggle = document.createElement('button');
+      toggle.id = 'themeToggle';
+      toggle.className = 'theme-toggle';
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label', 'Switch to dark mode');
+      toggle.setAttribute('aria-pressed', 'false');
+      toggle.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>';
+      const header = document.querySelector('.top-bar-content, .header');
+      if (header) header.appendChild(toggle);
+    }
+    const saved = localStorage.getItem('esutTheme');
+    if (saved === 'dark') html.classList.add('dark-theme');
+    toggle.addEventListener('click', () => {
+      const isDark = html.classList.toggle('dark-theme');
+      localStorage.setItem('esutTheme', isDark ? 'dark' : 'light');
+      toggle.setAttribute('aria-pressed', isDark);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    initNavigation(); renderSearch(); renderCourseFilter(); initContactForm();
+    initNavigation(); renderSearch(); renderCourseFilter(); initContactForm(); initCounters(); initTheme();
     window.ESUTData?.load().then(renderNews).catch(error => console.warn('Website content unavailable:', error.message));
     document.querySelectorAll('#adminModal').forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeAdminDashboard(); }));
   });
