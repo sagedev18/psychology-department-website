@@ -14,7 +14,7 @@ The main site reads public data from `/api/data`. Admin login obtains a server-v
 
 ## Local development
 
-Install dependencies with `npm install`, install the Vercel CLI if needed, and run `npm run dev`. Configure local environment variables in `.env.local` using actual Vercel KV credentials plus a private `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Do not commit `.env.local`.
+Install dependencies with `npm install`, install the Vercel CLI if needed, and run `vercel dev` directly (do not use `npm run dev` — it causes a recursive invocation). Configure local environment variables in `.env.development.local` using `vercel env pull`. Do not commit `.env.development.local`.
 
 The contact form opens the visitor's email application with a prefilled message; it does not transmit mail itself. For server-side email delivery, configure an email provider and add a protected API integration.
 
