@@ -190,7 +190,7 @@
 
 /* Hide header on scroll down (all screen sizes) */
 .header.header-hidden {
-    transform: translateY(-100%);
+    transform: translateY(-100%) !important;
     transition: transform 0.3s ease;
 }
 
