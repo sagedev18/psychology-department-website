@@ -52,6 +52,21 @@ function renderList(collection, id) {
       try { await store.delete(collection, item.id); content = await store.load(); render(); setMessage('Deleted and published.'); }
       catch (error) { button.disabled = false; setMessage(error.message, true); }
     });
+    if (collection === 'gallery' && item.image) {
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.className = 'gallery-preview';
+      img.alt = escapeText(item.description || 'Gallery image');
+      img.style.maxWidth = '100%';
+      img.style.border = '2px solid var(--line)';
+      img.style.borderRadius = '8px';
+      img.style.display = 'block';
+      row.style.display = 'flex';
+      row.style.flexDirection = 'column';
+      row.style.alignItems = 'center';
+      row.style.gap = '8px';
+      row.insertBefore(img, meta);
+    }
     row.append(meta, button); list.appendChild(row);
   });
   if (!content[collection].length) {
