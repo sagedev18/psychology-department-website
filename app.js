@@ -170,7 +170,7 @@
     const match = targetText.match(/(\d+)/);
     if (!match) return;
     const target = parseInt(match[1], 10);
-    const suffix = targetText.replace(match[1], '') || '';
+    const suffix = el.textContent.replace(match[1], '') || '';
     const duration = 1500;
     const startTime = performance.now();
     const step = (now) => {
