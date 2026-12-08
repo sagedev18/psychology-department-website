@@ -66,7 +66,7 @@ function render() {
 function fileAsDataUrl(file) {
   if (!file) return Promise.resolve('');
   if (!file.type.startsWith('image/')) return Promise.reject(new Error('Choose a valid image file.'));
-  if (file.size > 900000) return Promise.reject(new Error('Please use an image smaller than 900 KB.'));
+  if (file.size > 5_000_000) return Promise.reject(new Error('Please use an image smaller than 5 MB.'));
   return new Promise((resolve, reject) => {
     const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('Could not read the image.')); reader.readAsDataURL(file);
   });
@@ -97,5 +97,24 @@ async function init() {
     try { await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout', token: getToken() }) }); }
     finally { localStorage.removeItem(SESSION_KEY); window.location.replace('index.html'); }
   });
+
+  const setupPhotoPreview = (inputId, previewId) => {
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+    if (!input || !preview) return;
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) { preview.src = ''; preview.classList.remove('show'); return; }
+      try {
+        preview.src = await fileAsDataUrl(file);
+        preview.classList.add('show');
+      } catch (error) {
+        setMessage(error.message, true);
+        preview.src = ''; preview.classList.remove('show');
+      }
+    });
+  };
+  setupPhotoPreview('staffPhotoFile', 'staffPhotoPreview');
+  setupPhotoPreview('galleryImageFile', 'galleryImagePreview');
 }
 init().catch(error => setMessage(error.message || 'Could not load the dashboard.', true));
