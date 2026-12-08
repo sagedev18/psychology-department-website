@@ -381,3 +381,153 @@ html.dark-theme .photo-lightbox .lightbox-close {
 html.dark-theme .photo-lightbox .lightbox-close:hover {
     background: rgba(217, 177, 90, 0.2);
 }
+
+/* Staff page - search styling */
+.search-card {
+    margin-bottom: 24px;
+}
+
+.search-card label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.search-card label i {
+    color: var(--secondary);
+}
+
+#staffSearchInput {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 18px 14px 45px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+    transition: 0.2s ease;
+    position: relative;
+}
+
+#staffSearchInput:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(246, 118, 101, 0.12);
+}
+
+/* Staff gallery grid */
+.staff-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Staff card item */
+.staff-card-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    background: var(--paper);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+}
+
+.staff-card-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+    box-shadow: 0 12px 28px rgba(112, 21, 0, 0.12);
+}
+
+.staff-photo-wrap {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.staff-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.staff-info-wrap h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.staff-role {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+html.dark-theme .staff-card-item {
+    background: #1d1613;
+    border-color: #2d221f;
+}
+
+html.dark-theme .staff-card-item:hover {
+    border-color: #d9b15a;
+    box-shadow: 0 12px 28px rgba(217, 177, 90, 0.15);
+}
+
+html.dark-theme .staff-photo-wrap {
+    border-color: #d9b15a;
+    background: #1d1613;
+}
+
+html.dark-theme .staff-info-wrap h3 {
+    color: #d9b15a;
+}
+
+html.dark-theme .staff-role {
+    color: #a09085;
+}
+
+html.dark-theme #staffSearchInput {
+    background: #1d1613;
+    border-color: #2d221f;
+    color: #e2d8d0;
+}
+
+html.dark-theme #staffSearchInput:focus {
+    border-color: #d9b15a;
+}
+
+html.dark-theme .search-card label {
+    color: #d9b15a;
+}
+
+html.dark-theme .search-card label i {
+    color: #d9b15a;
+}
+
+@media (max-width: 600px) {
+    .staff-photo-wrap {
+        width: 140px;
+        height: 140px;
+    }
+
+    .staff-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}

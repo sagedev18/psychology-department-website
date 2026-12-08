@@ -1,7 +1,159 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Meet the Psychology Department staff at ESUT."><title>Staff - Department of Psychology | ESUT</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"></head>
-<body><header class="header"><div class="top-bar"><div class="container"><div class="top-bar-content"><div class="logo-section"><img src="Enugu-State-University-of-Science-and-Technology-logo.jpg" alt="ESUT Logo" class="logo-img"><div class="logo-text"><h1>Department of Psychology</h1><p class="logo-subtext">Enugu State University of Science and Technology</p></div></div><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button></div></div></div><nav class="nav-bar" id="navBar"><div class="container"><ul class="nav-menu"><li class="nav-item"><a href="index.html" class="nav-link">Home</a></li><li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li><li class="nav-item"><a href="programs.html" class="nav-link">Programs</a></li><li class="nav-item"><a href="academics.html" class="nav-link">Academics</a></li><li class="nav-item"><a href="news.html" class="nav-link">News &amp; Events</a></li><li class="nav-item active"><a href="staff.html" class="nav-link">Staff</a></li><li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li></ul></div></nav></header>
-<main id="main-content"><section class="page-hero"><div class="container"><h1 class="page-title">Our Staff</h1><ul class="breadcrumb"><li><a href="index.html">Home</a></li><li><i class="fas fa-chevron-right"></i></li><li>Staff</li></ul></div></section><section class="page-content"><div class="container"><article class="hod-featured"><div class="hod-content"><img src="staff/HOD- DR.PROF AGU SOLOMON AMAECHI.jpg" alt="Head of Department" class="hod-photo" loading="lazy" onerror="this.onerror=null;this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg'"><div class="hod-info"><h2>Dr. Prof. Agu Solomon Amaechi</h2><span class="hod-role">Head of Department, Psychology</span><p><a href="mailto:hod.psychology@esut.edu.ng">hod.psychology@esut.edu.ng</a></p><p>Welcome to the Department of Psychology at ESUT.</p></div></div></article><div class="content-card"><label for="staffSearchInput">Search staff</label><input id="staffSearchInput" type="search" placeholder="Search staff by name or role"></div><div id="staffGallery" class="gallery-grid" aria-live="polite"></div></div></section></main><footer class="footer"><div class="container"><p>Department of Psychology, ESUT · Agbani, Enugu State, Nigeria</p><p><a href="mailto:psychology@esut.edu.ng">psychology@esut.edu.ng</a></p></div></footer>
-<script src="site-data.js"></script><script src="app.js"></script><script>
-document.addEventListener('DOMContentLoaded',async()=>{const gallery=document.getElementById('staffGallery'),search=document.getElementById('staffSearchInput');let staff=[];try{staff=(await window.ESUTData.load()).staff||[]}catch(error){gallery.textContent='Staff information is temporarily unavailable.';return}const esc=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const rank=name=>/prof/i.test(name)?0:/assoc/i.test(name)?1:/^dr\./i.test(name)?2:3;const draw=()=>{const q=search.value.toLowerCase();const rows=staff.filter(s=>(s.name+' '+s.role).toLowerCase().includes(q)).sort((a,b)=>rank(a.name)-rank(b.name)||a.name.localeCompare(b.name));gallery.innerHTML=rows.map(s=>`<div class="gallery-item"><div class="staff-card"><div class="staff-photo-wrapper"><img class="staff-photo" loading="lazy" src="${esc(s.photo)}" alt="${esc(s.name)}" onerror="this.onerror=null;this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg'"></div><div class="staff-info"><h3>${esc(s.name)}</h3><p class="staff-role">${esc(s.role)}</p></div></div></div>`).join('')||'<p>No staff members found.</p>'};search.addEventListener('input',draw);draw()});
-</script></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the Psychology Department staff at ESUT.">
+    <title>Staff - Department of Psychology | ESUT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="logo-section">
+                        <img src="Enugu-State-University-of-Science-and-Technology-logo.jpg" alt="ESUT Logo" class="logo-img">
+                        <div class="logo-text">
+                            <h1>Department of Psychology</h1>
+                            <p class="logo-subtext">Enugu State University of Science and Technology</p>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-bar" id="navBar"><div class="container"><ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li class="nav-item"><a href="programs.html" class="nav-link"><i class="fas fa-graduation-cap"></i> Programs</a></li>
+                    <li class="nav-item"><a href="academics.html" class="nav-link"><i class="fas fa-book-open"></i> Academics</a></li>
+                    <li class="nav-item"><a href="news.html" class="nav-link"><i class="fas fa-newspaper"></i> News & Events</a></li>
+                    <li class="nav-item active"><a href="staff.html" class="nav-link"><i class="fas fa-users"></i> Staff</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul></div></nav>
+    </header>
+
+    <main id="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">Our Staff</h1>
+                <ul class="breadcrumb">
+                    <li><a href="index.html">Home</a></li>
+                    <li><i class="fas fa-chevron-right"></i></li>
+                    <li>Staff</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="page-content">
+            <div class="container">
+                <article class="hod-featured">
+                    <div class="hod-content">
+                        <img src="staff/HOD- DR.PROF AGU SOLOMON AMAECHI.jpg" alt="Head of Department" class="hod-photo" loading="lazy" onerror="this.onerror=null;this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg';">
+                        <div class="hod-info">
+                            <h2>Dr. Prof. Agu Solomon Amaechi</h2>
+                            <span class="hod-role">Head of Department, Psychology</span>
+                            <p><a href="mailto:solomon.agu@esut.edu.ng">solomon.agu@esut.edu.ng</a></p>
+                            <p>Welcome to the Department of Psychology at ESUT.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="content-card search-card">
+                    <label for="staffSearchInput"><i class="fas fa-search"></i> Search staff</label>
+                    <input id="staffSearchInput" type="search" placeholder="Search staff by name or role...">
+                </div>
+
+                <div id="staffGallery" class="staff-gallery-grid" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Department of Psychology</h3>
+                    <p>ESUT</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Department of Psychology, ESUT Campus, Agbani, Enugu State, Nigeria</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:solomon.agu@esut.edu.ng">solomon.agu@esut.edu.ng</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+2348037415662">+2348037415662</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="academics.html">Academics</a></li>
+                        <li><a href="news.html">News &amp; Events</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Office Location</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Department of Psychology, ESUT Campus, Agbani, Enugu State, Nigeria</p>
+                    <p><i class="fas fa-envelope"></i> solomon.agu@esut.edu.ng</p>
+                    <p><i class="fas fa-phone"></i> +2348037415662</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Department of Psychology, ESUT. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="site-data.js"></script>
+    <script src="app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const gallery = document.getElementById('staffGallery');
+        const search = document.getElementById('staffSearchInput');
+        let staff = [];
+
+        try {
+            staff = (await window.ESUTData.load()).staff || [];
+        } catch (error) {
+            gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted);">Staff information is temporarily unavailable.</p>';
+            return;
+        }
+
+        const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        const rank = name => {
+            const n = name.toUpperCase();
+            if (n.includes('PROF')) return 0;
+            if (n.includes('ASSOC')) return 1;
+            if (n.startsWith('DR.')) return 2;
+            return 3;
+        };
+
+        const draw = () => {
+            const q = search.value.toLowerCase();
+            const rows = staff.filter(s => (s.name + ' ' + s.role).toLowerCase().includes(q))
+                .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+
+            gallery.innerHTML = rows.length
+                ? rows.map(s => `
+                    <div class="staff-card-item">
+                        <div class="staff-photo-wrap">
+                            <img class="staff-photo" loading="lazy" src="${esc(s.photo)}" alt="${esc(s.name)}" onerror="this.onerror=null;this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg';">
+                        </div>
+                        <div class="staff-info-wrap">
+                            <h3>${esc(s.name)}</h3>
+                            <p class="staff-role">${esc(s.role)}</p>
+                        </div>
+                    </div>
+                `).join('')
+                : '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted);">No staff members found.</p>';
+        };
+
+        search.addEventListener('input', draw);
+        draw();
+    });
+    </script>
+</body>
+</html>
