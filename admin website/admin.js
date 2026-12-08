@@ -65,7 +65,7 @@ function renderList(collection, id) {
       row.style.flexDirection = 'column';
       row.style.alignItems = 'center';
       row.style.gap = '8px';
-      row.insertBefore(img, meta);
+      row.append(img);
     }
     row.append(meta, button); list.appendChild(row);
   });
@@ -94,7 +94,13 @@ async function onForm(formId, submit) {
     const button = form.querySelector('button[type="submit"]'); button.disabled = true;
     try {
       await submit(form);
-      content = await store.load(); render(); form.reset(); setMessage('Saved and published. Refresh the public site to see the update.');
+      content = await store.load(); render();
+      form.reset();
+      const preview = document.getElementById(formId === 'staffForm' ? 'staffPhotoPreview' : formId === 'galleryForm' ? 'galleryImagePreview' : null);
+      if (preview) { preview.src = ''; preview.classList.remove('show'); }
+      const fileInput = document.getElementById(formId === 'staffForm' ? 'staffPhotoFile' : formId === 'galleryForm' ? 'galleryImageFile' : null);
+      if (fileInput) fileInput.value = '';
+      setMessage('Saved and published. Refresh the public site to see the update.');
     } catch (error) { setMessage(error.message || 'Could not save your change.', true); }
     finally { button.disabled = false; }
   });
