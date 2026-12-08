@@ -188,11 +188,22 @@
     if (!toggle) return;
     const html = document.documentElement;
     const saved = localStorage.getItem('esutTheme');
-    if (saved === 'dark') html.classList.add('dark-theme');
+    const isDark = saved === 'dark';
+    if (isDark) html.classList.add('dark-theme');
+    const icon = toggle.querySelector('.theme-toggle-icon');
+    const label = toggle.querySelector('.theme-toggle-label');
+    if (icon) icon.textContent = isDark ? '☀' : '☾';
+    if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     toggle.addEventListener('click', () => {
       const isDark = html.classList.toggle('dark-theme');
       localStorage.setItem('esutTheme', isDark ? 'dark' : 'light');
       toggle.setAttribute('aria-pressed', isDark);
+      const icon = toggle.querySelector('.theme-toggle-icon');
+      const label = toggle.querySelector('.theme-toggle-label');
+      if (icon) icon.textContent = isDark ? '☀' : '☾';
+      if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     });
   }
 
