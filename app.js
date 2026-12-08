@@ -207,8 +207,53 @@
     });
   }
 
+  function initLightbox() {
+    if (!document.getElementById('photoLightbox')) {
+      const lightbox = document.createElement('div');
+      lightbox.id = 'photoLightbox';
+      lightbox.className = 'photo-lightbox';
+      lightbox.style.display = 'none';
+      lightbox.innerHTML = `
+        <button id="lightboxClose" class="lightbox-close" aria-label="Close">✕</button>
+        <img id="lightboxImage" src="" alt="" style="max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 30px rgba(0,0,0,0.5);">
+        <div id="lightboxCaption" class="lightbox-caption" style="color: white; text-align: center; margin-top: 12px; font-size: 1rem;"></div>
+      `;
+      document.body.appendChild(lightbox);
+    }
+
+    const lightbox = document.getElementById('photoLightbox');
+    const lightboxImg = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    const openLightbox = (src, alt) => {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = alt || '';
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightbox.style.display = 'none';
+      document.body.style.overflow = '';
+    };
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.body.addEventListener('click', (e) => {
+      const img = e.target.closest('img.gallery-preview, .gallery-item img');
+      if (img && img.src) {
+        e.preventDefault();
+        openLightbox(img.src, img.alt);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    initNavigation(); renderSearch(); renderCourseFilter(); initContactForm(); initCounters(); initTheme();
+    initNavigation(); renderSearch(); renderCourseFilter(); initContactForm(); initCounters(); initTheme(); initLightbox();
     window.ESUTData?.load().then(renderNews).catch(error => console.warn('Website content unavailable:', error.message));
     document.querySelectorAll('#adminModal').forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeAdminDashboard(); }));
   });
