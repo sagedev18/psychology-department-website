@@ -11,7 +11,19 @@
     const nav = document.querySelector('#navBar .nav-menu');
     if (button && nav) button.addEventListener('click', () => nav.classList.toggle('active'));
     const header = document.querySelector('.header');
-    if (header) window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 40), { passive: true });
+    if (header) {
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        header.classList.toggle('is-scrolled', currentScrollY > 40);
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+          header.classList.add('header-hidden');
+        } else {
+          header.classList.remove('header-hidden');
+        }
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+    }
     document.addEventListener('click', event => {
       const anchor = event.target.closest('a[href^="#"]');
       if (!anchor || anchor.getAttribute('href') === '#') return;
