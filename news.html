@@ -108,6 +108,7 @@
 
     <script src="site-data.js"></script>
     <script>
+        const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
         (async () => {
             const siteData = await window.ESUTData.load();
             const newsContainer = document.getElementById('newsListContainer');
@@ -171,10 +172,10 @@
             if (eventGallery) {
                 eventGallery.innerHTML = (siteData.gallery || []).map(item => `
                     <div class="gallery-item">
-                        <img src="${item.image}" alt="${item.description}" loading="lazy" onerror="this.onerror=null; this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg';">
-                        <div class="gallery-overlay">
-                            <p>${item.description}</p>
+                        <div class="gallery-image-wrap" style="border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper); display: inline-block; margin-bottom: 8px;">
+                            <img src="${item.image}" alt="${escapeHtml(item.description || 'Gallery image')}" loading="lazy" onerror="this.onerror=null; this.src='Enugu-State-University-of-Science-and-Technology-logo.jpg';" style="display: block; max-width: 100%; height: auto; object-fit: contain; max-height: 400px;">
                         </div>
+                        <p style="margin: 4px 0 0; font-weight: 500; color: var(--text);">${escapeHtml(item.description || 'Gallery image')}</p>
                     </div>
                 `).join('') || '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted);">No gallery images yet. Add some from the admin panel.</p>';
             }
