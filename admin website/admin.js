@@ -53,12 +53,12 @@ function renderList(collection, id) {
       try { await store.delete(collection, item.id); content = await store.load(); render(); setMessage('Deleted and published.'); }
       catch (error) { button.disabled = false; setMessage(error.message, true); }
     });
-    const editBtn = document.createElement('button');
-    editBtn.type = 'button'; editBtn.className = 'edit-btn'; editBtn.textContent = 'Edit';
-    editBtn.addEventListener('click', () => {
-      editMode = { collection, id: item.id };
-      const form = document.getElementById(collection + 'Form');
-      if (collection === 'courses') {
+    row.append(meta, button);
+    if (collection === 'courses') {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.className = 'edit-btn'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', () => {
+        editMode = { collection, id: item.id };
         document.getElementById('courseLevel').value = item.level || '';
         document.getElementById('courseCode').value = item.code || '';
         document.getElementById('courseTitle').value = item.title || '';
@@ -68,10 +68,9 @@ function renderList(collection, id) {
         submitBtn.classList.add('editing');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setMessage('Editing course. Fill in changes and click Update Course.');
-      } else {
-        setMessage('Edit is available for courses.', true);
-      }
-    });
+      });
+      row.append(editBtn);
+    }
     if (collection === 'gallery' && item.image) {
       const img = document.createElement('img');
       img.src = item.image;
@@ -87,7 +86,7 @@ function renderList(collection, id) {
       row.style.gap = '8px';
       row.append(img);
     }
-    row.append(meta, editBtn, button); list.appendChild(row);
+    list.appendChild(row);
   });
   if (!content[collection].length) {
     const empty = document.createElement('li'); empty.textContent = 'No entries yet.'; list.appendChild(empty);
