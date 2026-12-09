@@ -33,6 +33,7 @@ function updateStats() {
   document.getElementById('staffCount').textContent = content.staff.length;
   document.getElementById('galleryCount').textContent = content.gallery.length;
 }
+let editMode = { collection: null, id: null };
 function renderList(collection, id) {
   const list = document.getElementById(id);
   list.replaceChildren();
@@ -52,6 +53,25 @@ function renderList(collection, id) {
       try { await store.delete(collection, item.id); content = await store.load(); render(); setMessage('Deleted and published.'); }
       catch (error) { button.disabled = false; setMessage(error.message, true); }
     });
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button'; editBtn.className = 'edit-btn'; editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', () => {
+      editMode = { collection, id: item.id };
+      const form = document.getElementById(collection + 'Form');
+      if (collection === 'courses') {
+        document.getElementById('courseLevel').value = item.level || '';
+        document.getElementById('courseCode').value = item.code || '';
+        document.getElementById('courseTitle').value = item.title || '';
+        document.getElementById('courseDesc').value = item.description || '';
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.textContent = 'Update Course';
+        submitBtn.classList.add('editing');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setMessage('Editing course. Fill in changes and click Update Course.');
+      } else {
+        setMessage('Edit is available for courses.', true);
+      }
+    });
     if (collection === 'gallery' && item.image) {
       const img = document.createElement('img');
       img.src = item.image;
@@ -67,7 +87,7 @@ function renderList(collection, id) {
       row.style.gap = '8px';
       row.append(img);
     }
-    row.append(meta, button); list.appendChild(row);
+    row.append(meta, editBtn, button); list.appendChild(row);
   });
   if (!content[collection].length) {
     const empty = document.createElement('li'); empty.textContent = 'No entries yet.'; list.appendChild(empty);
@@ -110,7 +130,18 @@ async function init() {
   content = await store.load(); render();
   await onForm('newsForm', form => store.add('news', { title: field(form, 'title'), date: field(form, 'date'), category: field(form, 'category'), summary: field(form, 'summary') }));
   await onForm('eventForm', form => store.add('events', { title: field(form, 'title'), date: field(form, 'date'), expiryDate: field(form, 'expiryDate'), venue: field(form, 'venue'), description: field(form, 'description') }));
-  await onForm('courseForm', form => store.add('courses', { level: field(form, 'level'), code: field(form, 'code'), title: field(form, 'title'), description: field(form, 'description') }));
+  await onForm('courseForm', async form => {
+    const payload = { level: field(form, 'level'), code: field(form, 'code'), title: field(form, 'title'), description: field(form, 'description') };
+    if (editMode.collection === 'courses' && editMode.id) {
+      await store.update('courses', { ...payload, id: editMode.id });
+    } else {
+      await store.add('courses', payload);
+    }
+    editMode = { collection: null, id: null };
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Add Course';
+    submitBtn.classList.remove('editing');
+  });
   await onForm('staffForm', async form => store.add('staff', { name: field(form, 'name'), role: field(form, 'role'), category: field(form, 'category'), email: field(form, 'email'), photo: await fileAsDataUrl(document.getElementById('staffPhotoFile')?.files[0]) || field(form, 'photo') }));
   await onForm('galleryForm', async form => store.add('gallery', { description: field(form, 'description'), image: await fileAsDataUrl(document.getElementById('galleryImageFile')?.files[0]) || field(form, 'image') }));
   document.getElementById('saveBtn').addEventListener('click', () => setMessage('All changes are saved automatically when you add or delete content.'));
